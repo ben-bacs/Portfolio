@@ -480,7 +480,12 @@ export const BlueprintContactModal: React.FC<{
   const [name, setName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [copied, setCopied] = useState(false);
+  const { email, secondaryEmail } = PORTFOLIO_DATA.personal;
+  const [recipient, setRecipient] = useState(email);
+  const [copied, setCopied] = useState<string | null>(null);
+  const copyTimer = useRef<number>();
+
+  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
 
   useEffect(() => {
     if (!open) return;
@@ -497,15 +502,16 @@ export const BlueprintContactModal: React.FC<{
     const body = encodeURIComponent(
       `Name: ${name}\nReply-To: ${senderEmail}\n\n${message}`
     );
-    window.location.href = `mailto:${PORTFOLIO_DATA.personal.email}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
     onClose();
   };
 
-  const copyAddress = async () => {
+  const copyAddress = async (address: string) => {
     try {
-      await navigator.clipboard.writeText(PORTFOLIO_DATA.personal.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      await navigator.clipboard.writeText(address);
+      setCopied(address);
+      window.clearTimeout(copyTimer.current);
+      copyTimer.current = window.setTimeout(() => setCopied(null), 2000);
     } catch {
       // Ignore clipboard failure
     }
@@ -531,7 +537,7 @@ export const BlueprintContactModal: React.FC<{
             role="dialog"
             aria-modal="true"
             aria-label="Send a message"
-            className="relative z-10 w-full max-w-[460px] rounded-[14px] bg-white dark:bg-[#101115] border border-black/15 dark:border-white/10 shadow-2xl p-5 sm:p-6"
+            className="relative z-10 w-full max-w-[460px] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[14px] bg-white dark:bg-[#101115] border border-black/15 dark:border-white/10 shadow-2xl p-5 sm:p-6"
           >
             <div className="flex items-center justify-between mb-4">
               <div>
@@ -552,19 +558,35 @@ export const BlueprintContactModal: React.FC<{
               </button>
             </div>
 
-            <div className="mb-4 p-2.5 rounded-[8px] bg-zinc-50 dark:bg-zinc-900/90 border border-black/[0.07] dark:border-white/[0.07] flex items-center justify-between gap-2">
-              <span className="font-mono text-[11.5px] text-zinc-700 dark:text-zinc-300 truncate">
-                {PORTFOLIO_DATA.personal.email}
-              </span>
-              <button
-                type="button"
-                onClick={copyAddress}
-                className="shrink-0 inline-flex items-center gap-1 font-mono text-[11px] px-2 py-1 rounded bg-white dark:bg-zinc-800 border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-200"
-              >
-                {copied ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
-                <span>{copied ? 'Copied' : 'Copy'}</span>
-              </button>
-            </div>
+            <fieldset className="mb-4 space-y-1.5">
+              <legend className="font-mono text-[10.5px] uppercase text-zinc-500">Send to</legend>
+              {[email, secondaryEmail].map((address) => (
+                <div
+                  key={address}
+                  className="flex items-center justify-between gap-2 rounded-lg bg-zinc-50 dark:bg-zinc-900/90 border border-black/10 dark:border-white/10 px-2.5 py-1.5"
+                >
+                  <label className="flex min-w-0 items-center gap-2 cursor-pointer text-[12px] text-zinc-800 dark:text-zinc-200">
+                    <input
+                      type="radio"
+                      name="recipient"
+                      checked={recipient === address}
+                      onChange={() => setRecipient(address)}
+                      className="shrink-0 accent-[#6495ED]"
+                    />
+                    <span className="break-all">{address}</span>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => copyAddress(address)}
+                    aria-label={'Copy ' + address}
+                    className="shrink-0 inline-flex items-center gap-1 font-mono text-[11px] px-2 py-1.5 rounded bg-white dark:bg-zinc-800 border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-200"
+                  >
+                    {copied === address ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                    <span aria-live="polite">{copied === address ? 'Copied' : 'Copy'}</span>
+                  </button>
+                </div>
+              ))}
+            </fieldset>
 
             <form onSubmit={handleSubmit} className="space-y-3">
               <div>

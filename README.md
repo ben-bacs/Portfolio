@@ -4,7 +4,7 @@ Personal engineering portfolio built in a **Technical Blueprint** layout (`Geist
 
 - **Live Portfolio:** https://ben-bacs.github.io/Portfolio/
 - **Curriculum Vitae (PDF):** https://ben-bacs.github.io/Portfolio/Benedict_Neil_Bacud_CV.pdf
-- **Contact:** benedictneildaculabacud@gmail.com
+- Email [benedictneilbacud@gmail.com](mailto:benedictneilbacud@gmail.com) or [benedictneildaculabacud@gmail.com](mailto:benedictneildaculabacud@gmail.com)
 
 ## Architecture & Sections
 

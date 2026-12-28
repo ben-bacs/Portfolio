@@ -280,12 +280,15 @@ export const BlueprintProjectsAndColophon: React.FC<{
               DIRECT CONTACT
             </div>
             <div className="space-y-1 font-mono text-[12px]">
-              <a
-                href={`mailto:${PORTFOLIO_DATA.personal.email}`}
-                className="block text-zinc-800 dark:text-zinc-200 hover:text-[#6495ED] break-all"
-              >
-                {PORTFOLIO_DATA.personal.email}
-              </a>
+              {[PORTFOLIO_DATA.personal.email, PORTFOLIO_DATA.personal.secondaryEmail].map((address) => (
+                <a
+                  key={address}
+                  href={'mailto:' + address}
+                  className="block text-zinc-800 dark:text-zinc-200 hover:text-[#6495ED] break-all"
+                >
+                  {address}
+                </a>
+              ))}
               <div className="text-zinc-600 dark:text-zinc-400">
                 {PORTFOLIO_DATA.personal.phones.join(' · ')}
               </div>
