@@ -552,6 +552,31 @@ export const PORTFOLIO_DATA = {
       },
     },
     {
+      id: 'cognitive-reviewer',
+      title: 'Cognitive Reviewer | Offline Practice',
+      statusLabel: 'Personal Project',
+      domain: 'Apps & Tooling',
+      summary:
+        'Learners can take a timed reasoning test offline, resume after a reload and see which skill to practice next.',
+      bullets: [
+        'Cached the app and 24 original questions with a service worker so learners can practice offline after the first visit.',
+        'Saved answers and the test deadline on the device so refreshing the page never resets the clock.',
+        'Ranked four reasoning skills by accuracy, using median response time to break ties and recommend the next drill.',
+      ],
+      stackIcons: ['RC', 'TS', 'VT', 'QA'],
+      featureChips: ['React', 'TypeScript', 'Vite', 'Service Workers', 'Vitest', 'Playwright'],
+      preview: {
+        header: 'src/domain/__tests__/',
+        tag: 'VITEST',
+        lines: [
+          { prefix: '+', text: 'Question bank     4 passed', tone: 'ok' },
+          { prefix: '+', text: 'Timed sessions    6 passed', tone: 'ok' },
+          { prefix: '+', text: 'Scoring           5 passed', tone: 'ok' },
+          { prefix: '+', text: 'Local storage     4 passed', tone: 'ok' },
+        ],
+      },
+    },
+    {
       id: 'pcms-v2',
       title: 'PCMS v2 | Pediatric Clinic System',
       statusLabel: 'Healthcare Replatform',

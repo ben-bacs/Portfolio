@@ -32,6 +32,12 @@ export const App: React.FC = () => {
     }
   }, [isDark]);
 
+  // Project links can arrive before React has mounted the cards.
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target?.matches('#projects article')) target.scrollIntoView();
+  }, []);
+
   // Global keyboard shortcuts (Cmd/Ctrl + K and Shift + Section Key)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

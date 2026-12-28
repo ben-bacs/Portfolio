@@ -82,6 +82,7 @@ export const BlueprintProjectsAndColophon: React.FC<{
             return (
               <article
                 key={project.id}
+                id={project.id}
                 onClick={() => {
                   playTick(soundEnabled, 900);
                   onSelectProject(project);
